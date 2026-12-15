@@ -1,0 +1,1688 @@
+
+/* =================================
+   01. Fonts
+   ================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* =================================
+   02. Design Tokens
+   ================================= */
+
+:root {
+
+  /* Colors */
+
+  --background-primary: #FFFFFF;
+  --background-secondary: #F5F5F5;
+
+  --text-primary: #171717;
+  --text-secondary: #737373;
+
+  --border-default: #E5E5E5;
+
+
+  /* Typography */
+
+  --font-primary: "DM Sans", sans-serif;
+
+  --font-h1: 48px;
+  --font-h2: 32px;
+  --font-h3: 24px;
+
+  --font-body-large: 18px;
+  --font-body: 16px;
+  --font-body-small: 14px;
+  --font-caption: 12px;
+
+
+  /* Spacing */
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+
+
+  /* Layout */
+
+  --content-width: 1200px;
+  --reading-width: 792px;
+  --gutter: 24px;
+
+  --radius-small: 4px;
+
+}
+
+
+/* =================================
+   03. Global Styles & Typography
+   ================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background-primary);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 5px;
+}
+
+h1 {
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--font-h2);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--font-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+p {
+  font-size: var(--font-body);
+  line-height: 1.6;
+}
+
+.body-large {
+  font-size: var(--font-body-large);
+  line-height: 1.6;
+}
+
+.body-small {
+  font-size: var(--font-body-small);
+  line-height: 1.5;
+}
+
+.caption {
+  font-size: var(--font-caption);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+
+/* =================================
+   04. Layout
+   ================================= */
+
+.container {
+  width: calc(100% - 48px);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.reading-width {
+  max-width: var(--reading-width);
+}
+
+.section {
+  padding-block: var(--space-64);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.section-intro {
+  margin-top: var(--space-12);
+}
+
+.text-link {
+  font-size: var(--font-body-small);
+  color: var(--text-secondary);
+}
+
+
+/* =================================
+   05. Navigation & Hero
+   ================================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding-block: var(--space-24);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+.nav-links a {
+  font-size: var(--font-body-small);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.nav-links a:hover {
+  color: var(--text-secondary);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+
+  margin-top: var(--space-64);
+  padding-block: var(--space-64);
+}
+
+.hero-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.hero-group p {
+  max-width: var(--reading-width);
+}
+
+
+/* =================================
+   06. Selected Works
+   ================================= */
+
+.works {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-24);
+  row-gap: var(--space-48);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.project-cover {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+
+  background: var(--background-secondary);
+  border-radius: var(--radius-small);
+}
+
+.project-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.35s ease;
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.project-info p {
+  color: var(--text-secondary);
+}
+
+.project-card:hover {
+  text-decoration: none;
+}
+
+.project-card:hover .project-cover img {
+  transform: scale(1.025);
+}
+
+.project-card:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =================================
+   07. Selected Writing
+   ================================= */
+
+.writing-list {
+  margin-top: var(--space-32);
+  border-top: 1px solid var(--border-default);
+}
+
+.writing-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-24);
+
+  padding-block: var(--space-24);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.writing-item h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: var(--space-8);
+}
+
+.writing-item:hover {
+  text-decoration: none;
+}
+
+.writing-item:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.arrow {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+
+/* =================================
+   08. Experiments
+   ================================= */
+
+.experiments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+  margin-top: var(--space-32);
+}
+
+.experiment-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.experiment-card h3 {
+  font-size: 20px;
+  margin-top: var(--space-8);
+}
+
+.experiment-cover {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: var(--space-24);
+}
+
+
+/* The Right to Draw Badly */
+
+.draw-badly-cover {
+  background: #FFF9DF;
+  color: #222;
+  border: 2px solid #222;
+  font-family: "Courier New", monospace;
+}
+
+.draw-badly-cover strong {
+  font-size: clamp(20px, 3vw, 36px);
+  line-height: 1.1;
+  color: #324BC4;
+  letter-spacing: -0.05em;
+}
+
+.draw-symbol {
+  font-size: 48px;
+  margin-top: var(--space-16);
+  color: #D83232;
+  transform: rotate(-12deg);
+}
+
+
+/* Context Me */
+
+.context-cover {
+  background: #222;
+  color: #B6DCAA;
+  font-family: "Courier New", monospace;
+}
+
+
+/* Visual Diary */
+
+.diary-cover {
+  background: #E9E6DF;
+  color: #555;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.experiment-card:hover {
+  text-decoration: none;
+}
+
+a.experiment-card:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =================================
+   09. About
+   ================================= */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--space-64);
+  align-items: start;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.about-text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.about-text a:hover {
+  color: var(--text-secondary);
+}
+
+.about-photo {
+  aspect-ratio: 4 / 5;
+  min-width: 0;
+  background: var(--background-secondary);
+  overflow: hidden;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* =================================
+   10. Site Footer
+   ================================= */
+
+.site-footer {
+  margin-top: var(--space-64);
+  padding-top: var(--space-40);
+  padding-bottom: var(--space-32);
+  border-top: 1px solid var(--border-default);
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-32);
+}
+
+.footer-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  font-size: var(--font-body-small);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin-top: var(--space-64);
+}
+
+
+/* =================================
+   11. Case Study Layout
+   ================================= */
+
+.case-study {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-96);
+}
+
+
+/* Unified reading width */
+
+.case-header,
+.case-cover,
+.case-study .case-chapter,
+.case-study .case-overview,
+.case-study .case-media,
+.case-study .case-media-pair,
+.case-study > .back-link,
+.case-study > .case-end {
+  width: 100%;
+  max-width: var(--reading-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+
+/* Back link */
+
+.back-link {
+  display: inline-block;
+  font-size: var(--font-body-small);
+  color: var(--text-secondary);
+}
+
+.case-study > .back-link {
+  display: block;
+}
+
+
+/* Case header */
+
+.case-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+
+  padding-top: var(--space-64);
+  padding-bottom: var(--space-48);
+}
+
+.case-header h1 {
+  font-size: 64px;
+  letter-spacing: -0.04em;
+}
+
+.case-subtitle {
+  max-width: var(--reading-width);
+  font-size: 28px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+
+/* Hero cover */
+
+.case-cover {
+  background: transparent;
+  margin-block: 0;
+}
+
+.case-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.case-cover figcaption {
+  margin-top: var(--space-12);
+  font-size: var(--font-caption);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+
+/* Project overview */
+
+.case-overview {
+  padding-block: var(--space-32);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.case-study > .case-overview {
+  margin-top: var(--space-32);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-32);
+  margin: 0;
+}
+
+.overview-grid dt {
+  font-size: var(--font-body-small);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.overview-grid dd {
+  font-size: var(--font-body);
+  margin: 0;
+}
+
+.contribution {
+  margin-top: var(--space-40);
+}
+
+.contribution h3 {
+  font-size: 20px;
+  margin-bottom: var(--space-12);
+}
+
+.contribution p {
+  line-height: 1.7;
+}
+
+
+/* Chapters */
+
+.case-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding-block: 0;
+}
+
+.case-study > .case-chapter {
+  margin-top: var(--space-80);
+}
+
+.case-study > .case-chapter.iteration {
+  margin-top: var(--space-32);
+}
+
+.chapter-label {
+  font-size: var(--font-caption);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.case-chapter h2 {
+  margin-bottom: 0;
+}
+
+.case-chapter h3 {
+  margin-top: 0;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.case-chapter p {
+  font-size: var(--font-body-large);
+  line-height: 1.7;
+}
+
+.case-chapter p.caption {
+  font-size: var(--font-caption);
+  line-height: 1.5;
+}
+
+
+/* Case study end */
+
+.case-end {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+
+  padding-top: var(--space-32);
+  border-top: 1px solid var(--border-default);
+
+  font-size: var(--font-body-small);
+}
+
+.case-study > .case-end {
+  margin-top: var(--space-64);
+}
+
+
+/* =================================
+   12. Case Study Media & Quotes
+   ================================= */
+
+
+/* Single image */
+
+.case-media {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.case-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+}
+
+.case-media figcaption {
+  margin-top: var(--space-12);
+  font-size: var(--font-caption);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.case-media a {
+  display: block;
+  cursor: zoom-in;
+}
+
+
+/* Image pair */
+
+.case-media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.case-study > .case-media,
+.case-study > .case-media-pair {
+  margin-top: var(--space-24);
+}
+
+
+/* Quotes */
+
+.case-quote {
+  margin: var(--space-16) 0;
+  padding-left: var(--space-24);
+  border-left: 2px solid var(--text-primary);
+
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.case-quote cite {
+  display: block;
+  margin-top: var(--space-16);
+
+  font-size: var(--font-body-small);
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+
+/* Closing statement */
+
+.case-chapter .case-closing {
+  margin-top: var(--space-32);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+
+/* =================================
+   13. Research Components
+   ================================= */
+
+
+/* Study design & research chart */
+
+.study-design,
+.research-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+
+  background: var(--background-secondary);
+  padding: var(--space-32);
+  border-radius: var(--radius-small);
+}
+
+.study-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.study-flow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.study-flow div {
+  flex: 1;
+  min-width: 0;
+
+  background: var(--background-primary);
+  border: 1px solid var(--border-default);
+
+  padding: var(--space-16);
+  text-align: center;
+  font-size: var(--font-body-small);
+  overflow-wrap: anywhere;
+}
+
+
+/* Research measures & metrics */
+
+.measures-grid,
+.research-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+
+.measures-grid > div,
+.research-metrics > div {
+  min-width: 0;
+}
+
+.measures-grid div {
+  border-top: 1px solid var(--border-default);
+  padding-top: var(--space-16);
+}
+
+.measures-grid h4,
+.research-metrics h4,
+.research-chart h4 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-body);
+  font-weight: 500;
+}
+
+.measures-grid p {
+  font-size: var(--font-body-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.research-metrics {
+  padding-block: var(--space-24);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.research-metrics strong {
+  display: block;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-8);
+}
+
+
+/* Research tables */
+
+.research-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.research-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-body-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.research-table th,
+.research-table td {
+  padding: var(--space-16) var(--space-8);
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.research-table th {
+  font-weight: 500;
+}
+
+.research-table thead th {
+  color: var(--text-secondary);
+}
+
+
+/* Research bar charts */
+
+.research-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.research-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  font-size: var(--font-body-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.research-bar-label span:last-child {
+  flex-shrink: 0;
+}
+
+.research-bar {
+  height: 12px;
+  background: var(--border-default);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.research-bar span {
+  display: block;
+  height: 100%;
+  background: var(--text-secondary);
+}
+
+
+/* Onboarding journey */
+
+.onboarding-flow {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--border-default);
+}
+
+.onboarding-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-24);
+
+  padding-block: var(--space-24);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  background: var(--background-secondary);
+  font-size: var(--font-body);
+  font-weight: 500;
+  border-radius: var(--radius-small);
+}
+
+.onboarding-step h4 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-body-large);
+  font-weight: 500;
+}
+
+.onboarding-step p {
+  font-size: var(--font-body-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+
+/* Recommendation blocks */
+
+.recommendation-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+
+  border-top: 1px solid var(--border-default);
+  padding-top: var(--space-24);
+  margin-top: var(--space-8);
+}
+
+.recommendation-block h3 {
+  margin: 0;
+}
+
+.recommendation-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+
+  background: var(--background-secondary);
+  border-radius: var(--radius-small);
+  padding: var(--space-24);
+  margin-top: var(--space-8);
+}
+
+.recommendation-evidence h4 {
+  font-size: var(--font-body-small);
+  font-weight: 500;
+  margin: 0;
+}
+
+.recommendation-evidence p {
+  font-size: var(--font-body-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+
+/* =================================
+   14. Planitou
+   ================================= */
+
+
+/* At a glance */
+
+.planitou-case > .case-at-a-glance {
+  margin-top: var(--space-40);
+  gap: var(--space-16);
+}
+
+.case-at-a-glance .research-metrics {
+  border-top: 0;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-24);
+}
+
+.case-at-a-glance .research-metrics strong {
+  font-size: 56px;
+}
+
+
+/* Screenshot cropping */
+
+.planitou-case .case-media img {
+  width: 100%;
+  display: block;
+  object-position: center;
+}
+
+.planitou-password img {
+  aspect-ratio: 640 / 563;
+  object-fit: cover;
+}
+
+.planitou-parent img {
+  aspect-ratio: 675 / 561;
+  object-fit: cover;
+}
+
+.planitou-child img {
+  aspect-ratio: 710 / 583;
+  object-fit: cover;
+}
+
+
+/* Effort chart */
+
+.planitou-effort {
+  gap: var(--space-20);
+}
+
+.planitou-effort .research-bar {
+  height: 16px;
+}
+
+.planitou-effort .research-bar span {
+  background: #A3A3A3;
+}
+
+.planitou-effort
+.research-bar-row:nth-last-child(-n+2)
+.research-bar span {
+  background: #404040;
+}
+
+
+/* Planitou table */
+
+.planitou-case .research-table th:last-child,
+.planitou-case .research-table td:last-child {
+  text-align: right;
+}
+
+
+/* =================================
+   15. Responsive Design & Accessibility
+   ================================= */
+
+@media (max-width: 768px) {
+
+
+  /* Design tokens */
+
+  :root {
+    --font-h1: 36px;
+    --font-h2: 28px;
+    --font-h3: 22px;
+
+    --gutter: 16px;
+  }
+
+
+  /* Global layout */
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .section {
+    padding-block: var(--space-40);
+  }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-12 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+
+  /* Navigation */
+
+  .navigation {
+    flex-wrap: wrap;
+    gap: var(--space-20);
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: var(--space-20);
+  }
+
+
+  /* Hero */
+
+  .hero {
+    margin-top: var(--space-24);
+    padding-top: var(--space-40);
+    padding-bottom: var(--space-16);
+  }
+
+  .hero-group p {
+    font-size: var(--font-body);
+  }
+
+
+  /* Selected works */
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-32);
+  }
+
+  .project-card,
+  .project-cover,
+  .project-info {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+
+  /* Experiments */
+
+  .experiments-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .experiment-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+
+  /* About */
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+
+  .about-photo {
+    width: 100%;
+    max-width: 360px;
+  }
+
+
+  /* Site footer */
+
+  .footer-main {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-40);
+  }
+
+
+  /* Case study */
+
+  .case-study {
+    padding-top: var(--space-24);
+    padding-bottom: var(--space-48);
+  }
+
+  .case-header {
+    padding-top: var(--space-32);
+    padding-bottom: var(--space-24);
+    gap: var(--space-12);
+  }
+
+  .case-header h1 {
+    font-size: 44px;
+  }
+
+  .case-subtitle {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+
+  /* Project overview */
+
+  .overview-grid {
+    gap: var(--space-24);
+  }
+
+  .case-overview {
+    padding-block: var(--space-24);
+  }
+
+
+  /* Chapters */
+
+  .case-study > .case-chapter {
+    margin-top: var(--space-48);
+  }
+
+  .case-study > .case-chapter.iteration {
+    margin-top: var(--space-24);
+  }
+
+  .case-chapter {
+    gap: var(--space-16);
+  }
+
+  .case-chapter h2 {
+    font-size: var(--font-h2);
+    line-height: 1.3;
+  }
+
+  .case-chapter h3 {
+    font-size: 20px;
+  }
+
+  .case-chapter p {
+    font-size: var(--font-body);
+    line-height: 1.7;
+  }
+
+
+  /* Media */
+
+  .case-study > .case-media,
+  .case-study > .case-media-pair {
+    margin-top: var(--space-20);
+  }
+
+  .case-media-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+  }
+
+
+  /* Quotes & closing */
+
+  .case-quote {
+    font-size: 22px;
+    padding-left: var(--space-16);
+  }
+
+  .case-chapter .case-closing {
+    font-size: 22px;
+  }
+
+  .case-study > .case-end {
+    margin-top: var(--space-32);
+  }
+
+
+  /* Research components */
+
+  .study-design,
+  .research-chart {
+    padding: var(--space-20);
+  }
+
+  .study-flow div {
+    font-size: var(--font-caption);
+    padding: var(--space-12);
+  }
+
+  .research-metrics strong {
+    font-size: 36px;
+  }
+
+  .research-table {
+    font-size: var(--font-caption);
+  }
+
+  .research-table th,
+  .research-table td {
+    padding: var(--space-12) 6px;
+  }
+
+
+  /* Onboarding journey */
+
+  .onboarding-step {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: var(--space-16);
+    padding-block: var(--space-16);
+  }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+    font-size: var(--font-body-small);
+  }
+
+
+  /* Recommendations */
+
+  .recommendation-block {
+    padding-top: var(--space-20);
+  }
+
+  .recommendation-evidence {
+    padding: var(--space-20);
+  }
+
+
+  /* Planitou */
+
+  .planitou-case > .case-at-a-glance {
+    margin-top: var(--space-32);
+  }
+
+  .case-at-a-glance .research-metrics strong {
+    font-size: 36px;
+  }
+
+  .planitou-effort {
+    gap: var(--space-16);
+  }
+
+  .planitou-effort .research-bar {
+    height: 12px;
+  }
+
+
+  /* Preserve supporting text sizes */
+
+  .case-chapter .measures-grid p,
+  .case-chapter .onboarding-step p,
+  .case-chapter .recommendation-evidence p {
+    font-size: var(--font-body-small);
+    line-height: 1.6;
+  }
+
+}
+
+
+/* Small mobile screens */
+
+@media (max-width: 380px) {
+
+  .nav-links {
+    gap: var(--space-16);
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .overview-grid,
+  .measures-grid,
+  .research-metrics {
+    gap: var(--space-16);
+  }
+
+  .research-metrics strong,
+  .case-at-a-glance .research-metrics strong {
+    font-size: 32px;
+  }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-cover img,
+  .about-text a {
+    transition: none;
+  }
+
+  .project-card:hover .project-cover img {
+    transform: none;
+  }
+
+}
+
+/* =================================
+   16. Case Study Navigation
+   ================================= */
+
+
+/* Smooth scrolling */
+
+html.has-case-toc {
+  scroll-behavior: smooth;
+}
+
+.case-study [id] {
+  scroll-margin-top: 96px;
+}
+
+
+/* Navigation container */
+
+.case-toc {
+  width: 100%;
+  max-width: var(--reading-width);
+  margin: var(--space-32) auto 0;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* Navigation title */
+
+.toc-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+
+  margin-bottom: var(--space-16);
+}
+
+
+/* Navigation list */
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list a {
+  display: block;
+
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.toc-list a:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+
+/* Current section */
+
+.toc-list a.is-active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-left-color: var(--text-primary);
+}
+
+
+/* Mobile toggle */
+
+.toc-toggle {
+  display: none;
+}
+
+
+/* Desktop sidebar */
+
+@media (min-width: 1248px) {
+
+  .case-toc {
+    position: fixed;
+
+    top: 128px;
+    left: max(24px, calc(50% - 600px));
+
+    width: 176px;
+    max-height: calc(100vh - 160px);
+
+    margin: 0;
+    overflow-y: auto;
+
+    z-index: 10;
+  }
+
+}
+
+
+/* Tablet and mobile */
+
+@media (max-width: 1247px) {
+
+  .case-toc {
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .toc-title {
+    display: none;
+  }
+
+  .toc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: var(--space-16) 0;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--text-primary);
+    background: transparent;
+    border: 0;
+
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .toc-chevron {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .case-toc.is-collapsed .toc-list {
+    display: none;
+  }
+
+  .toc-list {
+    padding-bottom: var(--space-16);
+  }
+
+  .toc-list a {
+    padding-block: var(--space-12);
+    font-size: 14px;
+  }
+
+}
+
+
+/* Small screens */
+
+@media (max-width: 768px) {
+
+  .case-toc {
+    margin-top: var(--space-24);
+  }
+
+  .case-study [id] {
+    scroll-margin-top: 24px;
+  }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html.has-case-toc {
+    scroll-behavior: auto;
+  }
+
+  .toc-list a {
+    transition: none;
+  }
+
+}
+/* Mobile TOC Refinement */
+
+@media (max-width: 1247px) {
+
+  .case-toc {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .toc-list a {
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+}
