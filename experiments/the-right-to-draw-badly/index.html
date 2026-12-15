@@ -424,10 +424,143 @@ canvas {
   }
 
 }
+/* The Ugly Little Gallery */
 
+#ugly-gallery {
+  width: min(1000px, 100%);
+  box-sizing: border-box;
+  margin: 64px auto;
+  padding: 24px;
+  font-family: "Courier New", monospace;
+  color: #222;
+}
+
+#ugly-gallery h2 {
+  color: #324BC4;
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 16px;
+}
+
+#artwork-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+  margin: 32px 0;
+}
+
+#artwork-form input:not([type="checkbox"]),
+#artwork-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 0;
+  padding: 12px;
+  font: inherit;
+}
+
+#artwork-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.gallery-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+
+#submit-artwork {
+  padding: 14px 20px;
+  background: #324BC4;
+  color: white;
+  border: 2px solid #222;
+  box-shadow: 3px 3px 0 #222;
+  font: inherit;
+  cursor: pointer;
+}
+
+#submit-artwork:hover {
+  background: #263BA0;
+}
+
+#submit-artwork:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#submission-status {
+  font-size: 14px;
+}
+
+.gallery-wall {
+  border-top: 2px dashed #222;
+  margin-top: 64px;
+  padding-top: 40px;
+}
+
+#gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.gallery-artwork {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  background: white;
+  border: 2px solid #222;
+  box-shadow: 4px 4px 0 #222;
+  overflow-wrap: anywhere;
+}
+
+.gallery-artwork img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1000 / 760;
+  object-fit: contain;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.gallery-artwork h3 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+}
+
+.gallery-artwork p {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.gallery-artwork small {
+  color: #666;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  #gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  #gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #ugly-gallery {
+    padding: 16px;
+  }
+}
 </style>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 </head>
+
 
 
 <body>
@@ -437,18 +570,18 @@ canvas {
   <!-- Navigation -->
 
   <nav class="experiment-nav"
-       aria-label="Experiment navigation">
+     aria-label="Experiment navigation">
 
-    <a href="../../index.html#experiments"
-       class="experiment-back">
-      ← Back to experiments
-    </a>
+  <a href="https://chlsunyi.github.io/Portfolio/#experiments"
+     class="experiment-back">
+    ← Back to experiments
+  </a>
 
-    <span class="experiment-number">
-      EXPERIMENT 001 / 2026
-    </span>
+  <span class="experiment-number">
+    EXPERIMENT 001 / 2026
+  </span>
 
-  </nav>
+</nav>
 
 
   <!-- Drawing Window -->
@@ -592,6 +725,80 @@ canvas {
 
   </div>
 
+<!-- The Ugly Little Gallery -->
+
+<section id="ugly-gallery">
+
+  <h2>Hang it on the wall!</h2>
+
+  <p>
+    Made something wonderfully terrible?
+    Leave a little piece of yourself here.
+  </p>
+
+  <form id="artwork-form">
+
+    <label for="art-title">Artwork title</label>
+    <input id="art-title" name="title"
+           maxlength="80"
+           placeholder="Untitled">
+
+    <label for="artist-name">Your name</label>
+    <input id="artist-name" name="artist_name"
+           maxlength="40"
+           placeholder="Anonymous">
+
+    <label for="art-message">Leave a little note</label>
+    <textarea id="art-message" name="message"
+              maxlength="280"
+              placeholder="Something for a stranger..."></textarea>
+
+    <div class="cf-turnstile"
+         data-sitekey="0x4AAAAAAGxmb8wAB_SA67Ak"
+         data-size="flexible">
+    </div>
+
+    <label class="gallery-consent">
+      <input type="checkbox" required>
+      I agree to share my drawing and note publicly
+      after moderation.
+    </label>
+
+    <button type="submit" id="submit-artwork">
+      Hang it on the wall!
+    </button>
+
+    <small>
+      All fields are optional. Please don't include
+      private information.
+    </small>
+
+    <p id="submission-status" role="status"></p>
+
+  </form>
+
+  <div class="gallery-wall">
+
+    <h2>The Ugly Little Gallery</h2>
+
+    <p>
+      A tiny exhibition of drawings made by strangers.
+    </p>
+
+    <p>
+      No likes. No rankings.
+      Just little traces of people passing by.
+    </p>
+
+    <div id="gallery-grid"></div>
+
+    <p id="gallery-status" role="status">
+      Opening the gallery...
+    </p>
+
+  </div>
+
+</section>
 
   <!-- About This Experiment -->
 
@@ -675,19 +882,31 @@ canvas {
 
     <div class="privacy-note">
 
-      <p>
-        Your drawings stay in your browser.
-        Nothing is uploaded or collected by this
-        drawing tool. You can save your drawing
-        as a PNG image using "Keep it!".
-      </p>
+  <p>
+    Your drawings stay in your browser unless
+    you choose to submit them to the gallery.
+    You can also save your drawing as a PNG
+    image using "Keep it!".
+  </p>
 
-      <p>
-        Drawings are not automatically saved
-        when you close or refresh the page.
-      </p>
+  <p>
+    Submitted drawings, names and notes are
+    stored for moderation and may be displayed
+    publicly after approval.
+    Please do not include personal information.
+  </p>
 
-    </div>
+  <p>
+    Cloudflare Turnstile is used to help prevent
+    spam and automated submissions.
+  </p>
+
+  <p>
+    Drawings are not automatically saved
+    when you close or refresh the page.
+  </p>
+
+</div>
 
   </article>
 
@@ -698,9 +917,9 @@ canvas {
 
     <span>© 2026 Yi Sun.</span>
 
-    <a href="../../index.html">
-      Back to Yi's website ↗
-    </a>
+    <a href="https://chlsunyi.github.io/Portfolio/">
+  Back to Yi's website ↗
+</a>
 
   </footer>
 
@@ -1129,3 +1348,11 @@ document.addEventListener("keydown", e => {
 </body>
 
 </html>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async defer></script>
+
+<script src="./gallery.js?v=2"></script>
