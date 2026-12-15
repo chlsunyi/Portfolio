@@ -43,7 +43,7 @@
 
     try {
       const response = await fetch(
-        SUPABASE_URL + "/functions/v1/submit-artwork",
+        SUPABASE_URL + "/functions/v1/bright-api",
         {
           method: "POST",
           headers: {
