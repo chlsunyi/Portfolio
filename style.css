@@ -1686,3 +1686,235 @@ html.has-case-toc {
   }
 
 }
+/* Community experience ecosystem */
+
+.ecosystem-figure {
+  width: 100%;
+  margin: 24px 0;
+}
+
+.ecosystem-map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 32px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.ecosystem-node,
+.ecosystem-centre {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100px;
+  padding: 16px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.ecosystem-node span {
+  font-size: 12px;
+  color: #737373;
+  margin-top: 8px;
+}
+
+.ecosystem-centre {
+  grid-column: 1 / -1;
+  background: #171717;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ecosystem-figure figcaption {
+  font-size: 12px;
+  color: #737373;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .ecosystem-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .ecosystem-centre {
+    grid-row: 1;
+  }
+
+  .ecosystem-node {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+/* Before and after comparison */
+
+.case-study .comparison-pair {
+  align-items: start;
+}
+
+.case-study .comparison-pair figure {
+  width: 100%;
+  margin: 0;
+}
+
+.case-study .comparison-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: top center;
+  background: #ffffff;
+}
+
+/* Project resources */
+
+.resource-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+  background: var(--background-secondary);
+}
+
+.resource-link div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.resource-link strong {
+  font-weight: 500;
+}
+
+.resource-link span {
+  font-size: var(--font-body-small);
+  color: var(--text-secondary);
+}
+
+.resource-link:hover {
+  background: var(--border-default);
+  text-decoration: none;
+}
+
+.prototype-link {
+  align-self: flex-start;
+  font-size: var(--font-body-small);
+  padding: 10px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-small);
+  transition: background 0.2s ease;
+}
+
+.prototype-link:hover {
+  background: var(--background-secondary);
+  text-decoration: none;
+}
+
+
+/* Brands Marquee */
+
+.brands-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-width: 0;
+}
+
+.brands-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 24px 0;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.brands-track {
+  display: flex;
+  width: max-content;
+  animation: brands-scroll 30s linear infinite;
+}
+
+.brands-group {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding-right: 64px;
+  flex-shrink: 0;
+  min-width: min(100vw, 1200px);
+  justify-content: space-around;
+}
+
+.brands-group img {
+  width: 120px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brands-marquee:hover .brands-track {
+  animation-play-state: paused;
+}
+
+@keyframes brands-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .brands-group {
+    gap: 40px;
+    padding-right: 40px;
+  }
+
+  .brands-group img {
+    width: 96px;
+    height: 56px;
+  }
+}
+.brands-group img[src*="genshin-impact"],
+.brands-group img[src*="dramabox"] {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-track {
+    animation: none;
+  }
+
+  .brands-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .brands-group[aria-hidden="true"] {
+    display: none;
+  }
+}
