@@ -1,0 +1,1422 @@
+:root {
+  --paper: #f6f5f0;
+  --ink: #252722;
+  --muted: #77796f;
+  --line: #d8dad2;
+  --accent: #52634e;
+  --sidebar-width: 240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Sidebar */
+
+.studio-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  padding: 36px 28px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.studio-brand h2 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: -2px;
+  margin: 0 0 8px;
+}
+
+.studio-brand span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.studio-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 72px;
+}
+
+.studio-sidebar nav a {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.studio-sidebar nav a:hover {
+  color: var(--ink);
+}
+
+.back-link {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Main canvas */
+
+.studio-main {
+  margin-left: var(--sidebar-width);
+  padding: 64px 6vw;
+  max-width: 1600px;
+}
+
+.studio-header {
+  padding: 40px 0 80px;
+}
+
+.studio-header > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.studio-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  max-width: 850px;
+  margin: 32px 0;
+}
+
+.studio-header p {
+  max-width: 580px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Sections */
+
+.studio-main section {
+  padding: 56px 0 80px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 32px;
+}
+
+.section-index {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.studio-main section > h2 {
+  font-family: Georgia, serif;
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  margin: 16px 0 40px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .studio-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .studio-sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+
+  .studio-main {
+    margin-left: 0;
+    padding: 32px 24px;
+  }
+
+}
+/* Art Direction Studies */
+
+.direction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.direction-card {
+  min-height: 380px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.direction-card span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.direction-card h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.direction-card p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* A — Scientific Journal */
+
+.direction-editorial {
+  background: #eae8df;
+  color: #282c25;
+  border: 1px solid #c9c8bf;
+}
+
+/* B — Personal Archive */
+
+.direction-archive {
+  background: #b8a58e;
+  color: #332b23;
+}
+
+/* C — Living Ecosystem */
+
+.direction-organic {
+  background: #34483e;
+  color: #e4e9c8;
+}
+
+@media (max-width: 900px) {
+
+  .direction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .direction-card {
+    min-height: 280px;
+  }
+
+}
+/* Colour Studies */
+
+.study-description {
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 48px;
+}
+
+.study-heading {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin: 48px 0 24px;
+}
+
+.microscopy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.microscopy-card {
+  margin: 0;
+  min-width: 0;
+}
+
+.microscopy-card img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background: #111;
+}
+
+.microscopy-card figcaption {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.microscopy-card figcaption span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.microscopy-card figcaption p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.source-note {
+  max-width: 680px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 24px 0;
+}
+
+@media (max-width: 900px) {
+  .microscopy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Biological Colour Palette */
+
+#biological-palettes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.biological-card {
+  min-width: 0;
+}
+
+.biological-swatch {
+  height: 260px;
+  padding: 20px;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.biological-swatch > span {
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.copy-colour {
+  background: transparent;
+  border: 1px solid #111;
+  color: #111;
+  padding: 10px;
+  font-family: monospace;
+  font-size: 13px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.copy-colour:hover {
+  background: #111;
+  color: #fff;
+}
+
+.biological-info {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.biological-info h4 {
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+}
+
+.biological-info p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.biological-info small {
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+
+  #biological-palettes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .biological-swatch {
+    height: 180px;
+    padding: 12px;
+  }
+
+}
+
+/* Functional Colour Experiments */
+
+#functional-palettes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.experiment-caption {
+  margin-bottom: 20px;
+}
+
+.experiment-caption > span {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.experiment-caption h3 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+/* Shared component */
+
+.visit-preview {
+  min-width: 0;
+  min-height: 360px;
+  padding: 32px;
+  border: 1px solid currentColor;
+  display: flex;
+  flex-direction: column;
+}
+
+.visit-date {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.visit-category {
+  align-self: flex-start;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 7px 10px;
+  margin-top: 24px;
+}
+
+.visit-preview h4 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  margin: 24px 0 8px;
+}
+
+.visit-preview p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.visit-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid currentColor;
+  padding-top: 20px;
+  margin: 24px 0;
+  font-size: 12px;
+}
+
+.visit-details strong {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.visit-preview button {
+  width: 100%;
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+/* A — Pure Fluorescence */
+
+.fluorescence {
+  background: #111111;
+  color: #03FDFF;
+}
+
+.fluorescence .visit-category {
+  background: #FF00FE;
+  color: #111111;
+}
+
+.fluorescence button {
+  background: #00FD01;
+  color: #111111;
+}
+
+/* B — Clinical Contrast */
+
+.clinical {
+  background: #ffffff;
+  color: #111111;
+}
+
+.clinical .visit-category {
+  background: #FEFF03;
+  color: #111111;
+}
+
+.clinical button {
+  background: #03FDFF;
+  color: #111111;
+}
+
+/* C — Chromatic Archive */
+
+.chromatic {
+  background: #f1eee5;
+  color: #252722;
+  border-left: 12px solid #FF00FE;
+}
+
+.chromatic .visit-category {
+  background: #00FD01;
+  color: #111111;
+}
+
+.chromatic button {
+  background: transparent;
+  color: #252722;
+}
+
+/* D — Selective Colour */
+
+.selective {
+  background: #f6f5f0;
+  color: #252722;
+}
+
+.selective .visit-category {
+  border: 1px solid #252722;
+}
+
+.selective button {
+  background: #FEFF03;
+  color: #111111;
+}
+
+@media (max-width: 900px) {
+  #functional-palettes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   APPLE-INSPIRED UI STUDY
+================================= */
+
+.ios-study {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+
+/* Device */
+
+.ios-device {
+  width: 100%;
+  max-width: 390px;
+  min-height: 844px;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  border: 8px solid #171717;
+  border-radius: 48px;
+  overflow: hidden;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Helvetica Neue", sans-serif;
+  box-shadow: 0 24px 60px rgba(0,0,0,.12);
+}
+
+.ios-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 26px;
+  font-size: 14px;
+}
+
+.ios-content {
+  padding: 12px 20px 120px;
+}
+
+/* Header */
+
+.ios-header > span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #636366;
+}
+
+.ios-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 8px 0;
+}
+
+.ios-header p {
+  font-size: 14px;
+  color: #636366;
+  margin-bottom: 24px;
+}
+
+/* Dental Atlas */
+
+.ios-atlas-card {
+  background: #171717;
+  color: #fff;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.ios-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #03FDFF;
+}
+
+.ios-atlas-card h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.atlas-placeholder {
+  height: 140px;
+  border: 1px dashed #666;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.ios-atlas-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #03FDFF;
+  color: #111;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* Grouped list */
+
+.ios-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+  margin: 28px 0 12px;
+}
+
+.ios-list {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.ios-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 12px;
+  border-bottom: 1px solid #e5e5ea;
+  font-size: 13px;
+}
+
+.ios-list-row:last-child {
+  border-bottom: none;
+}
+
+.ios-list-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios-list-row small {
+  display: block;
+  font-size: 11px;
+  color: #636366;
+  margin-top: 5px;
+}
+
+.ios-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #111;
+  font-size: 19px;
+}
+
+.archive-icon {
+  background: #FF00FE;
+}
+
+.wallet-icon {
+  background: #FEFF03;
+}
+
+.explore-icon {
+  background: #03FDFF;
+}
+
+.ios-chevron {
+  color: #8e8e93;
+  font-size: 24px;
+}
+
+.ios-disclaimer {
+  font-size: 10px;
+  color: #636366;
+  margin: 16px 0;
+}
+
+/* Tab bar */
+
+.ios-tabbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid #d1d1d6;
+  padding: 14px 8px 30px;
+}
+
+.ios-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #636366;
+}
+
+.ios-tab span {
+  font-size: 25px;
+}
+
+.ios-tab small {
+  font-size: 10px;
+}
+
+.ios-tab.active {
+  color: #007aff;
+}
+
+.ios-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 5px;
+  background: #111;
+  border-radius: 10px;
+}
+
+/* Design notes */
+
+.ios-study-notes {
+  padding: 32px 0;
+}
+
+.ios-study-notes h3 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ios-study-notes p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ios-study-notes dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+
+.ios-study-notes dd {
+  margin: 8px 0 0;
+  padding-bottom: 20px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 1100px) {
+  .ios-study {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+/* Interactive Dental Atlas */
+
+.dental-atlas {
+  padding: 16px 0;
+}
+
+.jaw-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #aaa;
+  margin: 12px 0;
+}
+
+.tooth-row {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.ios-atlas-card .atlas-tooth {
+  min-width: 0;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #aaa;
+  border-radius: 5px 5px 8px 8px;
+  background: #e8e8df;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.ios-atlas-card .atlas-tooth.has-record {
+  background: #FF00FE;
+  border-color: #FF00FE;
+}
+
+.ios-atlas-card .atlas-tooth.selected {
+  background: #03FDFF;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.ios-atlas-card .atlas-tooth:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.atlas-divider {
+  height: 1px;
+  background: #555;
+  margin: 14px 0;
+}
+
+.atlas-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #ccc;
+  margin-top: 20px;
+}
+
+.record-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF00FE;
+}
+
+#selected-tooth {
+  padding: 16px 0;
+  margin-top: 8px;
+  border-top: 1px solid #555;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+#selected-tooth strong {
+  font-size: 16px;
+  color: #03FDFF;
+}
+
+#selected-tooth p {
+  margin: 6px 0;
+}
+
+#selected-tooth small {
+  color: #aaa;
+}
+
+/* Anatomical Atlas */
+
+.atlas-device {
+  background: #f2f2f7;
+}
+
+.atlas-screen {
+  padding: 12px 20px 32px;
+}
+
+.atlas-back {
+  display: inline-block;
+  color: #007aff;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.atlas-screen h1 {
+  font-size: 34px;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.atlas-subtitle {
+  font-size: 14px;
+  color: #636366;
+  margin-bottom: 28px;
+}
+
+.atlas-orientation {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #636366;
+}
+
+#anatomical-atlas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0;
+}
+
+.anatomical-tooth {
+  cursor: pointer;
+  outline: none;
+}
+
+.tooth-shape {
+  fill: #fff;
+  stroke: #b8b8b8;
+  stroke-width: 1.2;
+  transition: fill .15s;
+}
+
+.tooth-number {
+  font-size: 9px;
+  font-weight: 600;
+  fill: #444;
+  pointer-events: none;
+}
+
+.anatomical-tooth.has-record .tooth-shape {
+  fill: #FF00FE;
+  stroke: #9b009b;
+}
+
+.anatomical-tooth.selected .tooth-shape {
+  fill: #03FDFF;
+  stroke: #111;
+  stroke-width: 2.5;
+}
+
+.anatomical-tooth:focus-visible .tooth-shape {
+  stroke: #007aff;
+  stroke-width: 3;
+}
+
+/* Legend */
+
+.atlas-screen-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 10px;
+  color: #636366;
+  margin-bottom: 24px;
+}
+
+.atlas-screen-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-screen-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-record {
+  background: #FF00FE;
+}
+
+.legend-empty {
+  background: #fff;
+  border: 1px solid #aaa;
+}
+
+/* Detail panel */
+
+#anatomical-detail {
+  background: #fff;
+  border-radius: 24px;
+  padding: 16px 20px 24px;
+  min-height: 160px;
+}
+
+.detail-handle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 4px;
+  background: #d1d1d6;
+  margin: 0 auto 24px;
+}
+
+.detail-index {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #636366;
+}
+
+#anatomical-detail h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+}
+
+#anatomical-detail p,
+#anatomical-detail small {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #636366;
+}
+
+.detail-record {
+  border-top: 1px solid #e5e5ea;
+  padding-top: 20px;
+  font-size: 14px;
+}
+
+.detail-record > span {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* V2.3 — Refined Dental Atlas */
+
+.tooth-shape {
+  fill: #fffefa;
+  stroke: #aaa9a4;
+  stroke-width: 1.4;
+}
+
+.tooth-groove {
+  fill: none;
+  stroke: #c7c5bd;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.tooth-number {
+  font-size: 10px;
+  font-weight: 500;
+  fill: #636366;
+}
+
+/* Recorded care */
+
+.anatomical-tooth.has-record .tooth-shape {
+  fill: #fffefa;
+  stroke: #d000ce;
+  stroke-width: 3;
+}
+
+.anatomical-tooth.has-record .tooth-number {
+  fill: #990098;
+  font-weight: 700;
+}
+
+/* Selected tooth */
+
+.anatomical-tooth.selected .tooth-shape {
+  fill: #03FDFF;
+  stroke: #111;
+  stroke-width: 2.5;
+}
+
+.anatomical-tooth.selected .tooth-groove {
+  stroke: #008b8c;
+}
+
+.anatomical-tooth.selected .tooth-number {
+  fill: #111;
+  font-weight: 700;
+}
+
+.legend-record {
+  background: #fffefa;
+  border: 2px solid #d000ce;
+}
+
+.anatomical-tooth:focus-visible .tooth-shape {
+  stroke: #007aff;
+  stroke-width: 3;
+}
+
+/* Atlas — Central Summary */
+
+.atlas-summary {
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.atlas-total {
+  font-size: 38px;
+  font-weight: 300;
+  fill: #1c1c1e;
+  letter-spacing: -2px;
+}
+
+.atlas-summary-label {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  fill: #636366;
+}
+
+.atlas-summary-line {
+  stroke: #d1d1d6;
+  stroke-width: 1;
+}
+
+.atlas-record-count {
+  font-size: 28px;
+  font-weight: 400;
+  fill: #990098;
+}
+
+.tooth-number {
+  font-size: 11px;
+}
+
+/* Tooth Profile */
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-number {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: #03FDFF;
+  color: #111;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.profile-heading h2 {
+  margin: 6px 0 0;
+}
+
+.profile-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-metrics > div {
+  background: #f2f2f7;
+  border-radius: 14px;
+  padding: 16px 12px;
+}
+
+.profile-metrics small {
+  display: block;
+}
+
+.profile-metrics strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.profile-section-title {
+  font-size: 16px;
+  margin: 28px 0 12px;
+}
+
+.profile-timeline {
+  border-left: 2px solid #d000ce;
+  padding-left: 16px;
+}
+
+.timeline-event {
+  padding: 8px 0;
+}
+
+.timeline-event strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.profile-empty {
+  background: #f2f2f7;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.profile-empty p {
+  margin: 0;
+}
+
+.profile-add {
+  width: 100%;
+  padding: 16px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 14px;
+  background: #007aff;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.profile-add:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* V2.6 — Native-style Tooth Profile Sheet */
+
+.atlas-device {
+  height: 844px;
+  min-height: 844px;
+  position: relative;
+  overflow: hidden;
+}
+
+.atlas-screen {
+  height: calc(100% - 60px);
+  overflow-y: auto;
+}
+
+#anatomical-detail {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+
+  max-height: 72%;
+  overflow-y: auto;
+
+  background: #ffffff;
+  border-radius: 28px 28px 0 0;
+  padding: 16px 20px 32px;
+
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, .15);
+}
+
+#anatomical-detail.sheet-open {
+  display: block;
+  animation: sheet-enter .28s ease-out;
+}
+
+.sheet-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+
+  margin: 0 0 12px auto;
+  border: none;
+  border-radius: 50%;
+
+  background: #f2f2f7;
+  color: #636366;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@keyframes sheet-enter {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #anatomical-detail.sheet-open {
+    animation: none;
+  }
+}
+
+/* V2.8 — Dynamic Care Timeline */
+
+.profile-timeline {
+  border-left: 1px solid #d1d1d6;
+  padding-left: 20px;
+  margin-left: 6px;
+}
+
+.timeline-event {
+  position: relative;
+  padding: 0 0 28px;
+}
+
+.timeline-event:last-child {
+  padding-bottom: 8px;
+}
+
+.timeline-event::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -26px;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: #d000ce;
+  border: 2px solid #fff;
+}
+
+.timeline-event small {
+  font-size: 11px;
+  color: #636366;
+}
+
+.timeline-event strong {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.timeline-event p {
+  margin: 6px 0;
+}
+
+.timeline-note {
+  background: #f2f2f7;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px !important;
+}
+
+.profile-metrics strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+/* Portfolio Interactive Demo */
+
+body.portfolio-demo {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.portfolio-atlas {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.portfolio-atlas #screens {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.portfolio-atlas .ios-study {
+  align-items: center;
+}
+
+.portfolio-atlas .atlas-back {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  .portfolio-atlas {
+    padding: 12px;
+  }
+
+  .portfolio-atlas .ios-study {
+    grid-template-columns: 1fr;
+  }
+
+}
+.portfolio-atlas .ios-study {grid-template-columns: minmax(0,390px) minmax(0,1fr);gap:40px;}
+@media(max-width:768px){.portfolio-atlas .ios-study{grid-template-columns:minmax(0,1fr);gap:24px;} .portfolio-atlas .ios-device{margin:auto;}}

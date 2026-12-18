@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Dentin — Interactive Dental Atlas</title>
+
+  <link rel="stylesheet" href="studio.css">
+
+</head>
+
+<body class="portfolio-demo">
+
+  <main class="portfolio-atlas">
+
+    <section id="screens">
+  <div class="ios-study">
+    <div class="ios-device atlas-device">
+      <div class="ios-status"><strong>9:41</strong><span aria-hidden="true">▮▮▮ ▰</span></div>
+      <div class="atlas-screen">
+        <h1>Dental Atlas</h1>
+        <p class="atlas-subtitle">Every tooth has a story.</p>
+        <div class="atlas-orientation"><span>Your right</span><span>Your left</span></div>
+        <svg id="anatomical-atlas" viewBox="0 0 340 420" aria-label="Interactive adult dental chart"></svg>
+        <div class="atlas-screen-legend"><span><i class="legend-record"></i>Recorded care</span><span><i class="legend-empty"></i>No records</span></div>
+        <p class="ios-disclaimer">Demo records · Not a diagnostic tool</p>
+      </div>
+      <div id="anatomical-detail" aria-live="polite"></div>
+    </div>
+    <aside class="ios-study-notes">
+      <span class="section-index">DESIGN STUDY 02</span>
+      <h3>From chronology<br>to anatomy.</h3>
+      <p>Organising personal dental information around individual teeth rather than isolated appointments.</p>
+      <p>Try selecting tooth 16 to explore its care history.</p>
+      <dl>
+        <dt>Information architecture</dt><dd>Spatial navigation</dd>
+        <dt>Identification</dt><dd>FDI tooth numbering</dd>
+        <dt>Visual encoding</dt><dd>Recorded care, not disease severity</dd>
+        <dt>Interaction</dt><dd>Tooth selection and contextual records</dd>
+        <dt>Design status</dt><dd>Exploratory interactive prototype</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+  </main>
+
+  <script src="studio.js"></script>
+
+</body>
+
+</html>
