@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentin — Beyond the surface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a class="wordmark" href="#home">dentin.</a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#archive">Archive</a>
+            <a href="#wallet">Wallet</a>
+            <a href="#explore">Explore</a>
+        </nav>
+
+        <span class="prototype">Prototype 001</span>
+    </header>
+
+    <main id="home">
+
+        <section class="introduction">
+            <p class="eyebrow">YOUR PERSONAL DENTAL RECORD</p>
+
+            <h1>Your teeth<br>have a history.</h1>
+
+            <p class="description">
+                Keep track of your dental care, understand
+                your expenses, and make informed decisions.
+            </p>
+
+            <button class="primary-button" id="add-visit">
+                + Record a dental visit
+            </button>
+        </section>
+
+        <section class="overview">
+
+            <article class="overview-item">
+                <p class="eyebrow">LAST DENTAL VISIT</p>
+                <p class="large-number">Dec 15</p>
+                <p>Routine cleaning</p>
+                <a href="#archive">View history ↗</a>
+            </article>
+
+            <article class="overview-item">
+                <p class="eyebrow">OUT-OF-POCKET / 2026</p>
+                <p class="large-number">$450</p>
+                <p>After insurance reimbursement</p>
+                <a href="#wallet">View expenses ↗</a>
+            </article>
+
+            <article class="overview-item">
+                <p class="eyebrow">INSURANCE / REMAINING</p>
+                <p class="large-number">$200</p>
+                <p>Estimated remaining coverage</p>
+                <a href="#wallet">View coverage ↗</a>
+            </article>
+
+        </section>
+
+        <section class="archive-section" id="archive">
+
+            <div class="section-label">
+                <span>01 / ARCHIVE</span>
+                <h2>Your dental history.</h2>
+            </div>
+
+<div class="tooth-map-section">
+
+    <div class="tooth-map-heading">
+        <p class="eyebrow">PERSONAL ODONTOGRAM</p>
+        <h3>A lifetime of teeth.</h3>
+
+        <p>
+            Select a tooth to explore its recorded history.
+        </p>
+    </div>
+
+    <div class="tooth-map-layout">
+
+        <div class="tooth-map-visual">
+
+            <div class="tooth-orientation">
+                <span>Your right</span>
+                <span>Your left</span>
+            </div>
+
+            <div id="tooth-map"
+                 aria-label="Interactive permanent tooth map">
+            </div>
+
+            <div class="tooth-legend">
+
+                <span>
+                    <i class="legend-recorded"></i>
+                    Recorded treatment
+                </span>
+
+                <span>
+                    <i class="legend-unrecorded"></i>
+                    No record
+                </span>
+
+            </div>
+
+        </div>
+
+        <div id="tooth-information"
+             aria-live="polite">
+        </div>
+
+    </div>
+
+    <p class="tooth-disclaimer">
+        This map reflects recorded history,
+        not current clinical condition.
+        Tooth numbering follows the FDI system.
+    </p>
+
+</div>
+
+            <div class="visit-list">
+
+                <article class="visit-row">
+                    <time>15 DEC 2026</time>
+                    <div>
+                        <h3>Routine cleaning</h3>
+                        <p>Scaling · Polishing · Examination</p>
+                    </div>
+                    <span>$45 paid</span>
+                </article>
+
+                <article class="visit-row">
+                    <time>18 SEP 2026</time>
+                    <div>
+                        <h3>Dental filling</h3>
+                        <p>Tooth 16 · Restorative treatment</p>
+                    </div>
+                    <span>$105 paid</span>
+                </article>
+
+                <article class="visit-row">
+                    <time>22 JUN 2026</time>
+                    <div>
+                        <h3>Dental treatment</h3>
+                        <p>Examination · Restorative care</p>
+                    </div>
+                    <span>$300 paid</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="wallet-section" id="wallet">
+
+            <div class="section-label">
+                <span>02 / WALLET</span>
+                <h2>The cost of care.</h2>
+            </div>
+
+<div class="insurance-plan">
+
+    <div class="insurance-plan-header">
+
+        <div>
+            <p class="eyebrow">YOUR INSURANCE PLAN</p>
+            <h3 id="plan-name">Demo insurance plan</h3>
+            <p id="plan-period"></p>
+        </div>
+
+        <button type="button" id="edit-insurance">
+            Edit plan ↗
+        </button>
+
+    </div>
+
+    <p class="eyebrow">ESTIMATED REMAINING</p>
+
+    <p id="insurance-remaining" class="large-number">
+        $200
+    </p>
+
+    <div class="coverage-track">
+        <div id="coverage-used"></div>
+    </div>
+
+    <div class="coverage-labels">
+        <span id="coverage-used-label"></span>
+        <span id="coverage-limit-label"></span>
+    </div>
+
+    <p class="form-hint">
+        Based on your recorded reimbursements.
+        Actual coverage may differ.
+    </p>
+
+</div>
+
+<div class="claims-section">
+
+    <p class="eyebrow">CLAIM TRACKER</p>
+
+    <h3>Money in transit.</h3>
+
+    <div class="claims-overview">
+
+        <div>
+            <p class="eyebrow">
+                EXPECTED REIMBURSEMENT
+            </p>
+
+            <p class="large-number"
+               id="total-pending">
+                $0.00
+            </p>
+        </div>
+
+        <div>
+            <p class="eyebrow">
+                OPEN CLAIMS
+            </p>
+
+            <p class="large-number"
+               id="open-claims">
+                0
+            </p>
+        </div>
+
+    </div>
+
+    <div id="claims-list"></div>
+
+</div>
+
+            <div class="wallet-summary">
+
+                <div class="wallet-total">
+                    <p class="eyebrow">TOTAL DENTAL EXPENSES</p>
+                    <p class="large-number">$1,250</p>
+                    <p>2026 · CAD</p>
+                </div>
+
+                <div class="expense-breakdown">
+
+                    <div class="expense-bar">
+                        <div class="insurance-part"></div>
+                        <div class="personal-part"></div>
+                    </div>
+
+                    <div class="expense-label">
+                        <span>Insurance reimbursement</span>
+                        <strong>$800</strong>
+                    </div>
+
+                    <div class="expense-label">
+                        <span>Out-of-pocket</span>
+                        <strong>$450</strong>
+                    </div>
+
+                    <div class="expense-label">
+                        <span>Insurance plan allowance</span>
+                        <strong>$1,000</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="explore-section" id="explore">
+
+            <div class="section-label">
+                <span>03 / EXPLORE</span>
+                <h2>Worth knowing.</h2>
+            </div>
+
+            <div class="article-list">
+
+                <article class="article-row">
+                    <span>PREVENTION</span>
+                    <h3>Why do some people get more cavities than others?</h3>
+                    <small>In development</small>
+                </article>
+
+                <article class="article-row">
+                    <span>EVERYDAY CARE</span>
+                    <h3>Why is flossing harder for some people?</h3>
+                    <small>In development</small>
+                </article>
+
+                <article class="article-row">
+                    <span>ORAL BIOLOGY</span>
+                    <h3>What happens inside your mouth after eating?</h3>
+                    <small>In development</small>
+                </article>
+
+                <a class="experiment-link"
+                   href="experiments/microbiome/index.html">
+                    <span>VISUAL EXPERIMENT 001</span>
+                    <h3>The invisible world inside your mouth.</h3>
+                    <span>Explore the exhibition ↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+<section id="data-ownership"
+         class="data-section">
+
+    <div class="section-label">
+        <span>04 / DATA OWNERSHIP</span>
+    </div>
+
+    <h2>Your history belongs to you.</h2>
+
+    <p class="data-intro">
+        Your records are yours to keep,
+        move or delete.
+    </p>
+
+    <div class="data-actions">
+
+        <button type="button"
+                id="export-backup"
+                class="data-action">
+
+            <span>
+                <strong>Export backup</strong>
+                <small>
+                    All dental records and insurance settings
+                </small>
+            </span>
+
+            <span>JSON ↗</span>
+
+        </button>
+
+        <button type="button"
+                id="export-expenses"
+                class="data-action">
+
+            <span>
+                <strong>Export expenses</strong>
+                <small>
+                    Open your dental expenses in Excel
+                </small>
+            </span>
+
+            <span>CSV ↗</span>
+
+        </button>
+
+        <button type="button"
+                id="restore-backup"
+                class="data-action">
+
+            <span>
+                <strong>Restore backup</strong>
+                <small>
+                    Restore records from a Dentin backup
+                </small>
+            </span>
+
+            <span>JSON ↗</span>
+
+        </button>
+
+        <input type="file"
+               id="backup-file"
+               accept=".json,application/json"
+               hidden>
+
+        <button type="button"
+                id="delete-all-data"
+                class="data-action destructive">
+
+            <span>
+                <strong>Delete all data</strong>
+                <small>
+                    Remove records from this browser
+                </small>
+            </span>
+
+            <span>×</span>
+
+        </button>
+
+    </div>
+
+    <p id="data-message"
+       role="status"
+       aria-live="polite">
+    </p>
+
+    <p class="data-notice">
+        Prototype only. Data is stored locally
+        in this browser without encryption.
+        Exported files are also unencrypted.
+        Do not enter real medical information.
+    </p>
+
+</section>
+
+    </main>
+
+    <footer>
+        <span class="wordmark">dentin.</span>
+        <p>Beyond the surface.</p>
+        <p>Designed by Yi Sun · Montréal</p>
+        <p>Research prototype · Fictional data only</p>
+    </footer>
+
+<dialog id="visit-dialog" class="visit-dialog">
+
+    <form id="visit-form">
+
+        <div class="form-header">
+            <span class="eyebrow">NEW DENTAL RECORD</span>
+            <button type="button"
+                    id="close-visit"
+                    aria-label="Close form">×</button>
+        </div>
+
+        <h2>A visit to remember.</h2>
+
+        <p class="form-intro">
+            Keep what matters from your dental visit.
+        </p>
+
+        <label for="visit-date">Visit date</label>
+        <input type="date"
+               id="visit-date"
+               required>
+
+        <label for="visit-type">Type of visit</label>
+        <select id="visit-type" required>
+            <option value="Routine cleaning">Routine cleaning</option>
+            <option value="Dental examination">Dental examination</option>
+            <option value="Dental filling">Dental filling</option>
+            <option value="Root canal">Root canal</option>
+            <option value="Extraction">Extraction</option>
+            <option value="Orthodontic appointment">Orthodontic appointment</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="clinic-name">Clinic (optional)</label>
+        <input type="text"
+               id="clinic-name"
+               placeholder="Clinic name">
+
+        
+<fieldset class="treatment-area">
+
+    <legend>Where was the treatment?</legend>
+
+    <p class="form-hint">
+        You don't need to know the tooth numbers.
+    </p>
+
+    <label class="area-option">
+        <input type="radio"
+               name="treatment-area"
+               value="specific">
+        Specific teeth
+    </label>
+
+    <label class="area-option">
+        <input type="radio"
+               name="treatment-area"
+               value="whole">
+        Whole mouth
+    </label>
+
+    <label class="area-option">
+        <input type="radio"
+               name="treatment-area"
+               value="unknown"
+               checked>
+        I'm not sure
+    </label>
+
+    <div id="tooth-picker-panel" hidden>
+
+        <div class="tooth-orientation">
+            <span>Your right</span>
+            <span>Your left</span>
+        </div>
+
+        <div id="tooth-picker"></div>
+
+        <div class="picker-summary">
+
+            <p id="selected-teeth-summary"
+               aria-live="polite">
+                No teeth selected
+            </p>
+
+            <button type="button"
+                    id="clear-teeth">
+                Clear selection
+            </button>
+
+        </div>
+
+    </div>
+
+    <p id="area-hint" class="form-hint"></p>
+
+    <input type="hidden" id="tooth-number">
+
+</fieldset>
+
+
+        <div class="form-section">
+
+            <h3>The cost of care.</h3>
+
+            <div class="cost-inputs">
+
+                <div>
+                    <label for="total-cost">
+                        Total cost (CAD)
+                    </label>
+
+                    <input type="number"
+                           id="total-cost"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div>
+                    <label for="insurance-paid">
+                        Reimbursement received (CAD)
+                    </label>
+
+                    <input type="number"
+                           id="insurance-paid"
+                           min="0"
+                           step="0.01"
+                           value="0"
+                           required>
+                </div>
+
+            </div>
+
+<label for="insurance-expected">
+    Expected total reimbursement (CAD)
+</label>
+
+<input type="number"
+       id="insurance-expected"
+       min="0"
+       step="0.01"
+       placeholder="Optional">
+
+<label for="claim-status">
+    Claim status
+</label>
+
+<select id="claim-status">
+
+    <option value="not-submitted">
+        Not submitted
+    </option>
+
+    <option value="submitted">
+        Submitted / Processing
+    </option>
+
+    <option value="closed">
+        Closed / Finalized
+    </option>
+
+    <option value="not-applicable">
+        No insurance claim
+    </option>
+
+</select>
+
+<div class="claim-estimate">
+
+    <div class="expense-label">
+        <span>Expected but not received</span>
+        <strong id="pending-cost">$0.00</strong>
+    </div>
+
+    <div class="expense-label">
+        <span>Estimated final personal cost</span>
+        <strong id="estimated-personal-cost">
+            $0.00
+        </strong>
+    </div>
+
+</div>
+
+<p class="form-hint">
+    Expected reimbursement is an estimate,
+    not a guaranteed payment.
+</p>
+
+            <p class="eyebrow">OUT-OF-POCKET</p>
+            <output id="personal-cost">$0.00</output>
+
+        </div>
+
+        <div class="form-section">
+
+            <h3>In your own words.</h3>
+
+            <label for="visit-notes">
+                What would you like to remember?
+            </label>
+
+            <textarea id="visit-notes"
+                      rows="4"
+                      placeholder="What happened during your visit?"></textarea>
+
+            <label for="dentist-advice">
+                Recommendations from your dentist
+            </label>
+
+            <textarea id="dentist-advice"
+                      rows="3"
+                      placeholder="Advice, follow-up or questions"></textarea>
+
+        </div>
+
+        <p class="form-notice">
+            Research prototype. Use fictional information only.
+        </p>
+
+        <button type="submit" class="primary-button">
+            Save dental visit
+        </button>
+
+    </form>
+
+</dialog>
+
+<dialog id="report-dialog" class="report-dialog">
+
+    <div class="report-header">
+        <span class="eyebrow">PERSONAL DENTAL ARCHIVE</span>
+
+        <button type="button"
+                id="close-report"
+                aria-label="Close report">×</button>
+    </div>
+
+    <p id="report-date" class="eyebrow"></p>
+
+    <h2 id="report-title"></h2>
+
+    <p id="report-clinic"></p>
+
+    <div class="report-navigation"
+         aria-label="Report sections">
+
+        <button type="button"
+                data-report-tab="overview"
+                aria-pressed="true">
+            Overview
+        </button>
+
+        <button type="button"
+                data-report-tab="diary"
+                aria-pressed="false">
+            Diary
+        </button>
+
+        <button type="button"
+                data-report-tab="expenses"
+                aria-pressed="false">
+            Expenses
+        </button>
+
+    </div>
+
+    <div id="report-content" aria-live="polite"></div>
+
+<div class="report-actions">
+
+    <button type="button" id="edit-record">
+        Edit record
+    </button>
+
+    <button type="button" id="delete-record">
+        Delete record
+    </button>
+
+</div>
+
+    <div class="report-footer">
+        <span>PERSONAL RECORD</span>
+        <span>Research prototype</span>
+    </div>
+
+</dialog>
+
+<dialog id="insurance-dialog" class="visit-dialog">
+
+    <form id="insurance-form">
+
+        <div class="form-header">
+            <span class="eyebrow">INSURANCE SETTINGS</span>
+
+            <button type="button"
+                    id="close-insurance"
+                    aria-label="Close insurance settings">
+                ×
+            </button>
+        </div>
+
+        <h2>Understand your coverage.</h2>
+
+        <label for="insurance-name">
+            Insurance plan name
+        </label>
+
+        <input type="text"
+               id="insurance-name"
+               placeholder="e.g. Student dental insurance">
+
+        <label for="insurance-limit">
+            Maximum allowance (CAD)
+        </label>
+
+        <input type="number"
+               id="insurance-limit"
+               min="0"
+               step="0.01"
+               required>
+
+        <label for="insurance-start">
+            Coverage start date
+        </label>
+
+        <input type="date"
+               id="insurance-start"
+               required>
+
+        <label for="insurance-end">
+            Coverage end date
+        </label>
+
+        <input type="date"
+               id="insurance-end"
+               required>
+
+        <p class="form-notice">
+            This is a personal estimate, not a
+            confirmation of insurance benefits.
+            Use fictional information in this prototype.
+        </p>
+
+        <button type="submit" class="primary-button">
+            Save insurance plan
+        </button>
+
+    </form>
+
+</dialog>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
